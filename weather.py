@@ -46,3 +46,15 @@ def calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_ti
 
     return total_snow
 
+
+# Determine the snow work possibility based on the total snow.
+# if the snow fall is 5cm or more than 5cm: HIGH
+# if less than 5cm but 2cm or more than 2cm then: MEDIUM
+# if less than 2cm: LOW
+def get_snowwork_prediction(total_snow):
+    if total_snow >= 5:
+        return "HIGH"
+    elif total_snow >= 2:
+        return "MEDIUM"
+    else:
+        return "LOW"
