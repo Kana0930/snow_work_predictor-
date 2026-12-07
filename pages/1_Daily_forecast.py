@@ -84,8 +84,6 @@ elif selected_prediction == "MEDIUM":
 else:
     st.success("LOW - Snow work is less likely")
 
-
-
 # Show 7-day overview
 st.divider()
 st.header("7-Day Overview")
