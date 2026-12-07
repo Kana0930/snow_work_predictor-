@@ -43,3 +43,21 @@ st.subheader("Prediction Levels")
 st.write("HIGH: 5 cm or more of snowfall.")
 st.write("MEDIUM: 2 cm or more, but less than 5 cm.")
 st.write("LOW: Less than 2 cm of snowfall.")
+
+# Forecast calculation
+st.header("Forecast Calculation")
+
+st.write(
+    "The total snowfall is calculated by adding "
+    "the hourly snowfall values during a 24-hour period."
+)
+
+st.write(
+    "Each forecast period starts at 6:00 a.m. "
+    "and ends at 6:00 a.m. the following day."
+)
+
+st.write(
+    "The forecast covers the next 7 days "
+    "and uses weather data from Open-Meteo."
+)
