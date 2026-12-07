@@ -3,7 +3,7 @@ import json
 
 from datetime import datetime, timedelta
 
-# Get hourly snowfall forecast data from　８days Open-Meteo API
+# Get 8 days of hourly snowfall forecast data from Open-Meteo API
 def get_weather_data():
 
     # get internet data
@@ -35,14 +35,15 @@ def calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_ti
     total_snow = 0
     for i in range(data_count):
 
-        # Convert the time string into a detetime object with strptime()
+        # Convert the time string into a datetime object with strptime()
         current_time = datetime.strptime(times[i], "%Y-%m-%dT%H:%M")
         snow = snowfall[i]
 
         # Calculate total snow fall for each period (between start time and end time)
         if start_time <= current_time < end_time:
-            total_snow = total_snow + snow[i]
-            total_snow = round(total_snow, 2)
+            total_snow = total_snow + snow
+
+    total_snow = round(total_snow, 2)
 
     return total_snow
 
