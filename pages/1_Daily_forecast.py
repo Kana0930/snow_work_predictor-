@@ -49,3 +49,46 @@ for day in range(7):
     dates.append(end_time.strftime("%A, %d %B"))
     snow_amounts.append(total_snow)
     predictions.append(snowwork_prediction)
+
+
+# Select a forecast date
+st.header("Choose a Date")
+selected_date = st.selectbox("Select a day to see the forecast",dates)
+
+
+# Find selected forecast
+selected_index = dates.index(selected_date)
+
+selected_snow = snow_amounts[selected_index]
+selected_prediction = predictions[selected_index]
+
+
+# Find selected forecast
+selected_index = dates.index(selected_date)
+
+selected_snow = snow_amounts[selected_index]
+selected_prediction = predictions[selected_index]
+
+
+# Show selected forecast
+st.subheader(selected_date)
+st.metric("Total Snowfall", f"{selected_snow} cm")
+
+# Show snow work possibility
+if selected_prediction == "HIGH":
+    st.error("HIGH - Snow work is likely")
+
+elif selected_prediction == "MEDIUM":
+    st.warning("MEDIUM - Snow work may be needed")
+
+else:
+    st.success("LOW - Snow work is less likely")
+
+
+
+# Show 7-day overview
+st.divider()
+st.header("7-Day Overview")
+
+for i in range(7):
+    st.write(dates[i], "-", snow_amounts[i], "cm -", predictions[i])
