@@ -63,3 +63,10 @@ plt.tight_layout()
 
 # Display the chart
 st.pyplot(fig)
+
+# Show snowfall details
+st.subheader("Snowfall Details")
+
+# Display snowfall data
+for i in range(7):
+    st.write(dates[i], "-", snow_amounts[i], "cm")
