@@ -1,6 +1,7 @@
 import streamlit as st
 from datetime import datetime
 from zoneinfo import ZoneInfo
+import matplotlib.pyplot as plt
 
 from weather import (
     get_weather_data,
@@ -47,3 +48,18 @@ for day in range(7):
     # Save forecast data
     dates.append(end_time.strftime("%A, %d %B"))
     snow_amounts.append(total_snow)
+
+# Create a bar chart
+fig, ax = plt.subplots()
+
+ax.bar(dates, snow_amounts)
+
+ax.set_title("7-Day Snowfall Forecast")
+ax.set_xlabel("Date")
+ax.set_ylabel("Snowfall (cm)")
+
+plt.xticks(rotation=45)
+plt.tight_layout()
+
+# Display the chart
+st.pyplot(fig)
