@@ -29,3 +29,17 @@ st.write(
     "Users can check the forecast in the evening "
     "to prepare for possible snow work the following morning."
 )
+
+# Snow work prediction rules
+st.header("Snow Work Prediction Rules")
+
+st.write(
+    "The possibility of snow work is estimated "
+    "based on the total snowfall during a 24-hour period."
+)
+
+st.subheader("Prediction Levels")
+
+st.write("HIGH: 5 cm or more of snowfall.")
+st.write("MEDIUM: 2 cm or more, but less than 5 cm.")
+st.write("LOW: Less than 2 cm of snowfall.")
