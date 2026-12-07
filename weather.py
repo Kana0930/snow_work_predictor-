@@ -28,4 +28,21 @@ def get_forecast_period(today, day):
     return start_time, end_time
 
 
+# Calculate the total snowfall during a 24-hour forecast period
+def calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_time):
+
+    data_count = len(times)
+    total_snow = 0
+    for i in range(data_count):
+
+        # Convert the time string into a detetime object with strptime()
+        current_time = datetime.strptime(times[i], "%Y-%m-%dT%H:%M")
+        snow = snowfall[i]
+
+        # Calculate total snow fall for each period (between start time and end time)
+        if start_time <= current_time < end_time:
+            total_snow = total_snow + snow[i]
+            total_snow = round(total_snow, 2)
+
+    return total_snow
 
