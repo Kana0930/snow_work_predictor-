@@ -29,3 +29,21 @@ snowfall = data["hourly"]["snowfall"]
 finland_timezone = ZoneInfo("Europe/Helsinki")
 today = datetime.now(finland_timezone).replace(tzinfo=None)
 
+# Prepare forecast data
+dates = []
+snow_amounts = []
+
+# Calculate snowfall for 7 days
+for day in range(7):
+
+    # Get forecast period
+    start_time, end_time = get_forecast_period(today, day)
+
+    # Calculate total snowfall
+    total_snow = calculate_total_snowfall_for_each_period(
+        times, snowfall, start_time, end_time
+    )
+
+    # Save forecast data
+    dates.append(end_time.strftime("%A, %d %B"))
+    snow_amounts.append(total_snow)
