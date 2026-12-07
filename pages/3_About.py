@@ -61,3 +61,23 @@ st.write(
     "The forecast covers the next 7 days "
     "and uses weather data from Open-Meteo."
 )
+
+# Data source
+st.header("Data Source")
+
+st.write(
+    "Weather forecast data is provided by Open-Meteo."
+)
+
+st.write(
+    "The application uses hourly snowfall forecast data "
+    "for Rovaniemi, Finland."
+)
+
+st.write(
+    "The weather data is retrieved through the Open-Meteo API."
+)
+
+st.markdown(
+    "[Open-Meteo Website](https://open-meteo.com/)"
+)
