@@ -40,9 +40,10 @@ st.write(
 
 st.subheader("Prediction Levels")
 
-st.write("HIGH: 5 cm or more of snowfall.")
-st.write("MEDIUM: 2 cm or more, but less than 5 cm.")
-st.write("LOW: Less than 2 cm of snowfall.")
+st.error("HIGH: Snowfall is 5 cm or more.")
+st.warning( "MEDIUM: Snowfall is 2 cm or more but less than 5 cm.")
+st.success("LOW: Snowfall is less than 2 cm.")
+
 
 # Forecast calculation
 st.header("Forecast Calculation")
