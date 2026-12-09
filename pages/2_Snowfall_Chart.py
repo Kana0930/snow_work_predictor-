@@ -41,9 +41,7 @@ for day in range(7):
     start_time, end_time = get_forecast_period(today, day)
 
     # Calculate total snowfall
-    total_snow = calculate_total_snowfall_for_each_period(
-        times, snowfall, start_time, end_time
-    )
+    total_snow = calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_time)
 
     # Save forecast data
     dates.append(end_time.strftime("%A, %d %B"))

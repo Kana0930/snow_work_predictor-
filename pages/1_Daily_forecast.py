@@ -37,7 +37,7 @@ predictions = []
 # Calculate snowfall for 7 days
 for day in range(7):
 
-    # Get forecast period
+    # Get forecast period (start time and end time)
     start_time, end_time = get_forecast_period(today, day)
 
     # Calculate total snowfall
@@ -50,25 +50,21 @@ for day in range(7):
     snow_amounts.append(total_snow)
     predictions.append(snowwork_prediction)
 
-
+#--------------------------------------------------------------------------------
 # Select a forecast date
 st.header("Choose a Date")
 selected_date = st.selectbox("Select a day to see the forecast",dates)
 
-
 # Find selected forecast
 selected_index = dates.index(selected_date)
 
 selected_snow = snow_amounts[selected_index]
 selected_prediction = predictions[selected_index]
 
-
 # Find selected forecast
 selected_index = dates.index(selected_date)
-
 selected_snow = snow_amounts[selected_index]
 selected_prediction = predictions[selected_index]
-
 
 # Show selected forecast
 st.subheader(selected_date)
@@ -84,6 +80,7 @@ elif selected_prediction == "MEDIUM":
 else:
     st.success("LOW - Snow work is less likely")
 
+#----------------------------------------------------------------------------------
 # Show 7-day overview
 st.divider()
 st.header("7-Day Overview")
