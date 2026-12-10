@@ -51,3 +51,19 @@ Weather forecast data is provided by the Open-Meteo API.
 The application uses hourly snowfall forecast data for Rovaniemi, Finland.
 
 [Open-Meteo Website](https://open-meteo.com/)
+
+
+## How to Run
+
+1. Clone this repository.
+2. Install the required libraries:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the application:
+
+   ```bash
+   streamlit run app.py
+   ```
