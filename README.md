@@ -36,3 +36,18 @@ The total snowfall is calculated by adding the hourly snowfall values during a 2
 - The displayed date represents the following morning.
 
 Weather forecast data is provided by Open-Meteo.
+
+## Libraries
+
+This application is built using Python and the following libraries:
+
+- Streamlit: Used to create the web application.
+- Matplotlib: Used to create the snowfall bar chart.
+
+## Data Source
+
+Weather forecast data is provided by the Open-Meteo API.
+
+The application uses hourly snowfall forecast data for Rovaniemi, Finland.
+
+[Open-Meteo Website](https://open-meteo.com/)
