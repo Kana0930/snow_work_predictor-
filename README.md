@@ -15,3 +15,13 @@ Uses can check the forecast in the evening to plan for the following morning.
 - Snow work possibility prediction
 - 7-day snowfall bar chart
 - Information about the application and prediction rules
+
+## Prediction Rules
+
+The possibility of snow work is determined by the total snowfall during a 24-hour period.
+
+| Snowfall | Possibility of Snow Work |
+|---|---|
+| 5 cm or more | HIGH |
+| 2 cm or more, but less than 5 cm | MEDIUM |
+| Less than 2 cm | LOW |
