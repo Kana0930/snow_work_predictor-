@@ -25,3 +25,14 @@ The possibility of snow work is determined by the total snowfall during a 24-hou
 | 5 cm or more | HIGH |
 | 2 cm or more, but less than 5 cm | MEDIUM |
 | Less than 2 cm | LOW |
+
+## Forecast Calculation
+
+The total snowfall is calculated by adding the hourly snowfall values during a 24-hour period.
+
+- Each forecast period starts at 6:00 a.m.
+- Each forecast period ends at 6:00 a.m. the following day.
+- The forecast covers 7 days.
+- The displayed date represents the following morning.
+
+Weather forecast data is provided by Open-Meteo.
