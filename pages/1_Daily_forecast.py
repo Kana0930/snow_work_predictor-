@@ -38,10 +38,10 @@ for day in range(7):
     # Calculate total snowfall of the period
     total_snow = calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_time)
 
-    # Get snow work probability based on the total snowfall
+    # Get snow work possibility based on the total snowfall
     snowwork_prediction = get_snowwork_prediction(total_snow)
 
-    # Making lists then make them into a table later with pandas
+    # preparing lists then make them into a table later with pandas
     dates.append(end_time.strftime("%a, %d %b %H:%M"))
     snow_amounts.append(total_snow)
     predictions.append(snowwork_prediction)
@@ -53,20 +53,18 @@ st.header("Choose a Date")
 selected_date = st.selectbox("Select a day to see the forecast",dates)
 
 # Find selected forecast
-selected_index = dates.index(selected_date)
-selected_snow = snow_amounts[selected_index]
-selected_prediction = predictions[selected_index]
+i = dates.index(selected_date)
 
 # Show selected forecast
 st.subheader(selected_date)
-st.metric("Total Snowfall", f"{selected_snow} cm")
+st.metric("Total Snowfall", f"{snow_amounts[i]} cm")
 
 # Show snow work possibility
 # Change the color deoend on the possibility
-if selected_prediction == "HIGH":
+if predictions[i] == "HIGH":
     st.error("HIGH - Snow work is likely")
 
-elif selected_prediction == "MEDIUM":
+elif predictions[i] == "MEDIUM":
     st.warning("MEDIUM - Snow work may be needed")
 
 else:
@@ -75,7 +73,7 @@ else:
 #----------------------------------------------------------------------------------
 # Make 7-day overview with pandas
 forecast_data = {
-    "date": dates,
+    "Date": dates,
     "Snowfall (cm)": snow_amounts,
     "Snow Work possibility" : predictions
 }

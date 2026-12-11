@@ -42,6 +42,7 @@ Weather forecast data is provided by Open-Meteo.
 This application is built using Python and the following libraries:
 
 - Streamlit: Used to create the web application.
+- Pandas: Used to organize forecast data into tables.
 - Matplotlib: Used to create the snowfall bar chart.
 
 ## Data Source
