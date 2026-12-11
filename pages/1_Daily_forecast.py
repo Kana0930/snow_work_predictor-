@@ -5,12 +5,6 @@ from zoneinfo import ZoneInfo
 from weather import (get_weather_data, get_forecast_period,
                      calculate_total_snowfall_for_each_period, get_snowwork_prediction)
 
-# Set the page configuration
-st.set_page_config(
-    page_title="Daily Snow Forecast",
-    page_icon="❄️",
-    layout="wide",
-)
 
 # Display the page title
 st.title("❄️Daily Snow Forecast")
@@ -46,29 +40,26 @@ for day in range(7):
     # Predict snow work levels
     snowwork_prediction = get_snowwork_prediction(total_snow)
 
-    dates.append(end_time.strftime("%A, %d %B"))
+    dates.append(end_time.strftime("%a, %d %b"))
     snow_amounts.append(total_snow)
     predictions.append(snowwork_prediction)
 
 #--------------------------------------------------------------------------------
+# making the selected box
 # Select a forecast date
 st.header("Choose a Date")
 selected_date = st.selectbox("Select a day to see the forecast",dates)
 
 # Find selected forecast
 selected_index = dates.index(selected_date)
-
 selected_snow = snow_amounts[selected_index]
 selected_prediction = predictions[selected_index]
 
-# Find selected forecast
-selected_index = dates.index(selected_date)
-selected_snow = snow_amounts[selected_index]
-selected_prediction = predictions[selected_index]
 
 # Show selected forecast
 st.subheader(selected_date)
 st.metric("Total Snowfall", f"{selected_snow} cm")
+
 
 # Show snow work possibility
 if selected_prediction == "HIGH":

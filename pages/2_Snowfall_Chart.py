@@ -2,23 +2,14 @@ import streamlit as st
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import matplotlib.pyplot as plt
+import pandas as pd
+from weather import (get_weather_data, get_forecast_period, calculate_total_snowfall_for_each_period)
 
-from weather import (
-    get_weather_data,
-    get_forecast_period,
-    calculate_total_snowfall_for_each_period
-)
-# Page configuration
-st.set_page_config(
-    page_title="Snowfall Chart",
-    page_icon="📊",
-    layout="wide"
-)
 
 # Page title
-st.title("📊 7-Day Snowfall Chart")
+st.title("❄️ Snowfall Chart")
 
-st.write("Snowfall forecast for Rovaniemi, Finland")
+st.write("7-day snowfall forecast for Rovaniemi, Finland")
 
 # Get weather data
 data = get_weather_data()
@@ -44,27 +35,25 @@ for day in range(7):
     total_snow = calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_time)
 
     # Save forecast data
-    dates.append(end_time.strftime("%A, %d %B"))
+    dates.append(end_time.strftime("%d %b"))
+
     snow_amounts.append(total_snow)
 
-# Create a bar chart
-fig, ax = plt.subplots()
+# Make the bar chart
+plt.bar(dates, snow_amounts, color='blue')
+plt.title("7-Day Snowfall Forecast")
+plt.xlabel("Date")
+plt.ylabel("Snowfall (cm)")
 
-ax.bar(dates, snow_amounts)
-
-ax.set_title("7-Day Snowfall Forecast")
-ax.set_xlabel("Date")
-ax.set_ylabel("Snowfall (cm)")
-
-plt.xticks(rotation=45)
 plt.tight_layout()
 
-# Display the chart
-st.pyplot(fig)
+st.pyplot(plt.gcf())
 
-# Show snowfall details
+
+# Create DataFrame
+chart_data = {"Date" : dates, "Snowfall(cm)" : snow_amounts}
+chart = pd.DataFrame(chart_data)
+
+# Show data table
 st.subheader("Snowfall Details")
-
-# Display snowfall data
-for i in range(7):
-    st.write(dates[i], "-", snow_amounts[i], "cm")
+st.dataframe(chart)

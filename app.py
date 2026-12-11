@@ -9,27 +9,32 @@ st.set_page_config(
     page_icon="❄️",
     layout="wide"
 )
-
-# Application title
-st.title("❄️ Snow Work Predictor")
+# Title
+st.title("❄️Snow Work Alert")
 
 st.subheader("7-Day Snowfall Forecast for Rovaniemi, Finland")
 
-# Application description
+# Introduction
 st.write(
-    "Snow Work Predictor helps snow workers in Rovaniemi "
-    "check the snowfall forecast and prepare for possible snow work."
+    """
+    Welcome to Snow Work Alert!
+
+    This application provides snowfall forecasts
+    for snow workers in Rovaniemi, Finland.
+
+    Check the forecast in the evening and prepare for possible snow work.
+    """
 )
 
-st.write(
-    "Check the forecast in the evening "
-    "to plan for the following morning."
+# Location
+st.subheader("📍 Location")
+
+st.write("Rovaniemi, Finland")
+
+st.info(
+    "Use the menu on the left to check the daily forecast"
+    "and snowfall chart."
 )
-
-# Available pages
-st.header("Explore the Application")
-
-st.write("Use the pages in the sidebar to explore the application.")
 
 st.markdown("""
 - **Daily Forecast:** Check the snowfall forecast and snow work possibility.
