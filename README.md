@@ -1,24 +1,25 @@
-# Snow Work Predictor
+# Snow Work Alert
 
 A 7-day snowfall forecast application for snow workers in Rovaniemi, Finland.
 
 ## About the Project
 
-Snow Work Predictor helps snow workers check the snowfall forecast and prepare for possible snow work. 
+Snow Work Alert helps snow workers check the snowfall forecast and prepare for possible snow work.
 
-Uses can check the forecast in the evening to plan for the following morning.
+Users can check the forecast in the evening to plan for the following morning.
 
 ## Features
 
 - 7-day snowfall forecast
 - Daily total snowfall display
-- Snow work possibility prediction
+- Snow work possibility classification
+- Interactive forecast date selection
 - 7-day snowfall bar chart
 - Information about the application and prediction rules
 
 ## Prediction Rules
 
-The possibility of snow work is determined by the total snowfall during a 24-hour period.
+The snow work possibility is estimated based on the total snowfall during a 24-hour period.
 
 | Snowfall | Possibility of Snow Work |
 |---|---|
@@ -26,24 +27,44 @@ The possibility of snow work is determined by the total snowfall during a 24-hou
 | 2 cm or more, but less than 5 cm | MEDIUM |
 | Less than 2 cm | LOW |
 
+These categories are simple estimates based on snowfall amounts. They do not represent statistically calculated probabilities or guarantee that snow work will be required.
+
 ## Forecast Calculation
 
 The total snowfall is calculated by adding the hourly snowfall values during a 24-hour period.
 
 - Each forecast period starts at 6:00 a.m.
 - Each forecast period ends at 6:00 a.m. the following day.
-- The forecast covers 7 days.
+- The forecast covers 7 periods.
 - The displayed date represents the following morning.
 
 Weather forecast data is provided by Open-Meteo.
 
-## Libraries
+## Project Structure
 
-This application is built using Python and the following libraries:
+```text
+snow-work-predictor/
+├── app.py
+├── weather.py
+├── pages/
+│   ├── 1_Daily_Forecast.py
+│   ├── 2_Snowfall_Chart.py
+│   └── 3_About.py
+├── docs/
+│   └── technical_documentation.md
+├── requirements.txt
+└── README.md
+```
 
-- Streamlit: Used to create the web application.
-- Pandas: Used to organize forecast data into tables.
-- Matplotlib: Used to create the snowfall bar chart.
+## Libraries and Technologies
+
+This application is built using Python and the following technologies:
+
+- **Python:** Used for application logic and snowfall calculations.
+- **Streamlit:** Used to create the web application.
+- **Pandas:** Used to organize forecast data into tables.
+- **Matplotlib:** Used to create the snowfall bar chart.
+- **Open-Meteo API:** Used to retrieve hourly snowfall forecast data.
 
 ## Data Source
 
@@ -53,18 +74,44 @@ The application uses hourly snowfall forecast data for Rovaniemi, Finland.
 
 [Open-Meteo Website](https://open-meteo.com/)
 
-
 ## How to Run
 
+### Requirements
+
+- Python 3.9 or later
+- An internet connection
+
+### Installation
+
 1. Clone this repository.
-2. Install the required libraries:
+2. Open the project folder.
+3. Install the required libraries:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Run the application:
+### Run the Application
 
-   ```bash
-   streamlit run app.py
-   ```
+Start the application using:
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your web browser.
+
+## How to Use
+
+1. Open Snow Work Alert.
+2. Check the main page for application information.
+3. Select **Daily Forecast** to view the 7-day snowfall forecast.
+4. Choose a forecast date to see the total snowfall and snow work possibility.
+5. Select **Snowfall Chart** to compare snowfall amounts in a bar chart.
+6. Select **About** to learn more about the application and its prediction rules.
+
+## Technical Documentation
+
+For more detailed information about the application structure, technologies, calculations, and implementation, see:
+
+[Technical Documentation](docs/technical_documentation.md)
