@@ -8,10 +8,10 @@ st.set_page_config(
 )
 
 # Page title
-st.title("ℹ️ About Snow Work Predictor")
+st.title("ℹ️ About Snow Work Alert")
 
 st.write(
-    "Snow Work Predictor is an application "
+    "Snow Work Alert is an application "
     "that helps snow workers in Rovaniemi, Finland "
     "check snowfall forecasts and the possibility of snow work."
 )
@@ -31,17 +31,17 @@ st.write(
 )
 
 # Snow work prediction rules
-st.header("Snow Work Prediction Rules")
+st.header("Snow Work Alert Rules")
 
 st.write(
     "The possibility of snow work is estimated "
     "based on the total snowfall during a 24-hour period."
 )
 
-st.subheader("Prediction Levels")
+st.subheader("Alert Levels")
 
 st.error("HIGH: Snowfall is 5 cm or more.")
-st.warning( "MEDIUM: Snowfall is 2 cm or more but less than 5 cm.")
+st.warning("MEDIUM: Snowfall is 2 cm or more but less than 5 cm.")
 st.success("LOW: Snowfall is less than 2 cm.")
 
 

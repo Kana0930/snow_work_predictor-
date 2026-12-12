@@ -47,6 +47,7 @@ plt.ylabel("Snowfall (cm)")
 plt.tight_layout()
 
 st.pyplot(plt.gcf())
+plt.close()
 
 
 # Create DataFrame
