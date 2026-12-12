@@ -36,7 +36,6 @@ for day in range(7):
 
     # Save forecast data
     dates.append(end_time.strftime("%d %b"))
-
     snow_amounts.append(total_snow)
 
 # Make the bar chart

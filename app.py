@@ -5,7 +5,7 @@ import streamlit as st
 
 # Page configuration
 st.set_page_config(
-    page_title="Snow Work Predictor",
+    page_title="Snow Work Alert",
     page_icon="❄️",
     layout="wide"
 )
