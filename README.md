@@ -17,6 +17,20 @@ Users can check the forecast in the evening to plan for the following morning.
 - 7-day snowfall bar chart
 - Information about the application and prediction rules
 
+## Screenshots
+
+### Home Page
+
+![Snow Work Alert Home Page](screenshots/home.png)
+
+### Daily Forecast
+
+![Daily Forecast](screenshots/daily_forecast.png)
+
+### Snowfall Chart
+
+![Snowfall Chart](screenshots/snowfall_chart.png)
+
 ## Prediction Rules
 
 The snow work possibility is estimated based on the total snowfall during a 24-hour period.
