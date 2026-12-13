@@ -97,12 +97,32 @@ The application uses hourly snowfall forecast data for Rovaniemi, Finland.
 
 ### Installation
 
-1. Clone this repository.
+1. Clone this repository or download it as a ZIP file.
 2. Open the project folder.
-3. Install the required libraries:
+3. Create a virtual environment:
 
    ```bash
-   pip install -r requirements.txt
+   python -m venv .venv
+   ```
+
+4. Activate the virtual environment.
+
+   **Windows:**
+
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+   **Mac / Linux:**
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+5. Install the required libraries:
+
+   ```bash
+   python -m pip install -r requirements.txt
    ```
 
 ### Run the Application
@@ -110,10 +130,21 @@ The application uses hourly snowfall forecast data for Rovaniemi, Finland.
 Start the application using:
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 The application will open in your web browser.
+
+
+### Stop the Application
+
+Press `Ctrl + C` in the terminal to stop the application.
+
+To deactivate the virtual environment, enter:
+
+```bash
+deactivate
+```
 
 ## How to Use
 
