@@ -1,4 +1,4 @@
-# Snow Work Predictor
+# Snow Work Alert
 # A snowfall forecast application for snow workers in Rovaniemi, Finland.
 
 import streamlit as st
