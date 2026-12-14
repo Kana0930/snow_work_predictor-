@@ -31,6 +31,7 @@ def get_forecast_period(today, day):
 # Calculate the total snowfall during a 24-hour forecast period
 def calculate_total_snowfall_for_each_period(times, snowfall, start_time, end_time):
     total_snow = 0
+
     for time, snow in zip(times, snowfall):
 
         # Convert the time string into a datetime object with strptime()

@@ -51,7 +51,10 @@ plt.close()
 
 
 # Create DataFrame
-chart_data = {"Date" : dates, "Snowfall(cm)" : snow_amounts}
+chart_data = {
+    "Date" : dates,
+    "Snowfall(cm)" : snow_amounts
+}
 chart = pd.DataFrame(chart_data)
 
 # Show data table

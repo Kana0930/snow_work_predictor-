@@ -42,43 +42,44 @@ for day in range(7):
     snowwork_prediction = get_snowwork_prediction(total_snow)
 
     # preparing lists then make them into a table later with pandas
+    # strftime() converts a datetime object into a formatted string.
     dates.append(end_time.strftime("%a, %d %b %H:%M"))
     snow_amounts.append(total_snow)
     predictions.append(snowwork_prediction)
 
-#--------------------------------------------------------------------------------
+
 # making the selected box
 # Select a forecast date
 st.header("Choose a Date")
 selected_date = st.selectbox("Select a day to see the forecast",dates)
 
 # Find selected forecast
-i = dates.index(selected_date)
+selected_index = dates.index(selected_date)
 
 # Show selected forecast
 st.subheader(selected_date)
-st.metric("Total Snowfall", f"{snow_amounts[i]} cm")
+st.metric("Total Snowfall", f"{snow_amounts[selected_index]} cm")
 
 # Show snow work possibility
 # Change the color deoend on the possibility
-if predictions[i] == "HIGH":
+if predictions[selected_index] == "HIGH":
     st.error("HIGH - Snow work is likely")
 
-elif predictions[i] == "MEDIUM":
+elif predictions[selected_index] == "MEDIUM":
     st.warning("MEDIUM - Snow work may be needed")
 
 else:
     st.success("LOW - Snow work is less likely")
 
-#----------------------------------------------------------------------------------
+
 # Make 7-day overview with pandas
 forecast_data = {
     "Date": dates,
     "Snowfall (cm)": snow_amounts,
-    "Snow Work possibility" : predictions
+    "Snow Work Possibility" : predictions
 }
 forecast_table = pd.DataFrame(forecast_data)
 
 # Show the table with streamlit
 st.subheader("7-Day Forecast Overview")
-st.dataframe(forecast_table)
+st.dataframe(forecast_table, use_container_width=True)
